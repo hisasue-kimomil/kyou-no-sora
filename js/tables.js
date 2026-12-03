@@ -41,15 +41,15 @@ export const GLOW = {
 export const DEFAULT_SKY = { key: "unknown", name: "", day: ["#b9d3e3", "#eef5f9"], night: ["#2c3b58", "#4a5a78"] };
 
 // 気持ち8つ（プルチック）。円の並びは、向かい合うものが反対どうし（うれしい⇔かなしい など）
-// mark: true は「言葉を久末さんに決めてもらう」印
+// ふあん・もやもや・いらいらは 12/3 久末さんの決定（重い言葉を避ける）。mark: true を付けると「言葉は仮」の印が出る
 export const FEELINGS = [
   { key: "joy",          en: "joy",          word: "うれしい",   color: "山吹色", hex: "#F8B500" },
   { key: "trust",        en: "trust",        word: "ほっとする", color: "若竹色", hex: "#68BE8D" },
-  { key: "fear",         en: "fear",         word: "こわい",     color: "常磐色", hex: "#007B43", mark: true },
+  { key: "fear",         en: "fear",         word: "ふあん",     color: "常磐色", hex: "#007B43" },
   { key: "surprise",     en: "surprise",     word: "びっくり",   color: "空色",   hex: "#A0D8EF" },
   { key: "sadness",      en: "sadness",      word: "かなしい",   color: "藍色",   hex: "#165E83" },
-  { key: "disgust",      en: "disgust",      word: "いや",       color: "菫色",   hex: "#7058A3", mark: true },
-  { key: "anger",        en: "anger",        word: "むっとする", color: "茜色",   hex: "#B7282E", mark: true },
+  { key: "disgust",      en: "disgust",      word: "もやもや",   color: "菫色",   hex: "#7058A3" },
+  { key: "anger",        en: "anger",        word: "いらいら",   color: "茜色",   hex: "#B7282E" },
   { key: "anticipation", en: "anticipation", word: "わくわく",   color: "蜜柑色", hex: "#F08300" },
 ];
 

@@ -80,13 +80,13 @@ function writeSkyCache(regionId, sky) {
   localStorage.setItem(SKY_CACHE, JSON.stringify({ regionId, at: Date.now(), sky }));
 }
 
-// ② The Color API：気持ちの色になじむ色を3つ
+// ② The Color API：気持ちの色の濃淡を3つ（monochrome。12/3 久末さんの決定で analogic から替えた）
 export function getScheme(hex) {
   return new Promise((resolve) => {
     $.ajax({
       url: "https://www.thecolorapi.com/scheme",
       dataType: "json",
-      data: { hex: hex.replace("#", ""), mode: "analogic", count: 3 },
+      data: { hex: hex.replace("#", ""), mode: "monochrome", count: 3 },
       timeout: 8000,
     })
       .done((res) => resolve((res.colors || []).map((c) => c.hex.value)))
