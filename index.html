@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>きもちのしおり　きょうの空と、きもちの色（G's 課題5）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- 見出し -->
+    <header class="hd">
+      <h1>きもちのしおり</h1>
+      <p>きょうの空と、きもちの色　G's 課題5・Web API</p>
+    </header>
+
+    <!-- ① 地方を選ぶ（はじめて開いたとき・変えるとき） -->
+    <section id="regionView" hidden>
+      <p class="lead">どこの空の下にいますか。</p>
+      <div id="regions" class="regions"></div>
+      <p class="small">選んだ地方は、この端末に覚えておきます。あとで変えられます。</p>
+    </section>
+
+    <!-- ② 森の画面 -->
+    <section id="forestView" hidden>
+
+      <!-- 空：背景を今の空の色にする -->
+      <div class="sky" id="sky">
+        <div class="skyText">
+          <span id="skyDate"></span>
+          <span id="skyLine">空を見ています…</span>
+        </div>
+        <button type="button" class="change" id="changeRegion">地方を変える</button>
+        <svg class="forest" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 90 L0 62 L18 40 L34 62 L46 30 L62 58 L78 36 L94 62 L108 44 L124 66 L140 26 L158 60 L172 42 L188 64 L204 34 L222 62 L238 46 L254 66 L270 30 L288 60 L302 40 L318 64 L334 36 L352 62 L368 44 L384 64 L400 50 L400 90 Z" />
+          <path class="near" d="M0 90 L0 74 L22 56 L40 76 L60 52 L80 78 L104 60 L126 80 L150 58 L170 80 L196 62 L218 82 L244 56 L266 80 L292 60 L314 82 L338 58 L360 80 L382 64 L400 78 L400 90 Z" />
+        </svg>
+      </div>
+
+      <!-- 気持ちを8つから選ぶ（向かい合うものが反対どうし） -->
+      <h2>いまのきもち</h2>
+      <div class="wheel" id="wheel">
+        <div class="center" id="center">
+          <span id="centerWord">えらんでください</span>
+          <span id="centerColor"></span>
+        </div>
+      </div>
+
+      <!-- しおりの見本：空の色と気持ちの色の2色 -->
+      <div class="preview">
+        <div class="shiori big" id="previewShiori">
+          <div class="s-sky"></div>
+          <div class="s-band"></div>
+          <div class="s-feel"></div>
+          <i class="hole"></i>
+        </div>
+        <div class="previewText">
+          <p class="small">しおりの見本</p>
+          <p id="previewLine">空の色と、きもちの色で、1枚のしおりになります。</p>
+          <div class="scheme" id="scheme" aria-label="なじむ色"></div>
+        </div>
+      </div>
+
+      <!-- ひとこと（書かなくてもよい） -->
+      <div class="inp">
+        <textarea id="hitokoto" maxlength="60" placeholder="ひとこと（書かなくても預けられます）" aria-label="ひとこと"></textarea>
+        <button type="button" id="deposit" disabled>預ける</button>
+      </div>
+
+      <!-- 預けたしおり：マス目に1枚ずつ溜まる -->
+      <h2>預けたしおり</h2>
+      <p class="small">しおりを押すと、裏返ります。</p>
+      <div class="shelf" id="shelf"></div>
+      <p class="empty" id="empty">まだありません。</p>
+
+      <p class="mode" id="mode"></p>
+    </section>
+
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
