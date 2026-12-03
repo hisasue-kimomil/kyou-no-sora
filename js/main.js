@@ -164,7 +164,9 @@ async function deposit() {
 }
 
 // ---------- ⑥ マス目 ----------
-function addCard(key, e, isNew) {
+function addCard(key, e) {
+  // 預けた直後（10秒以内）の1枚だけ、ふわっと入れる。開いたときの過去の分は動かさない
+  const isNew = Date.now() - Date.parse(e.at) < 10000;
   if ($(`#shelf [data-key='${key}']`).length) return;
   const f = FEELINGS.find((x) => x.key === e.feeling) || {};
   const card = $("<div class='card'>").attr("data-key", key);
@@ -216,9 +218,7 @@ $(async function () {
   $("#changeRegion").on("click", showRegionView);
   $("#deposit").on("click", deposit);
 
-  let loaded = false;
-  await watchEntries((key, entry) => addCard(key, entry, loaded));
-  loaded = true;
+  await watchEntries((key, entry) => addCard(key, entry));
 
   const saved = REGIONS.find((r) => r.id === localStorage.getItem(REGION_KEY));
   if (saved) {
