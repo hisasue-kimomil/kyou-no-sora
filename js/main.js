@@ -149,7 +149,16 @@ async function deposit() {
   };
 
   wait.remove();
-  await addEntry(entry);
+  try {
+    await addEntry(entry);
+  } catch (e) {
+    // 保存できなかったとき：選んだ気持ちとひとことは残し、もう一度押せるようにする
+    $("#saveError").text("保存できませんでした。もう一度［預ける］を押してください。").prop("hidden", false);
+    if (!$("#shelf .card").length) $("#empty").show();
+    btn.prop("disabled", false);
+    return;
+  }
+  $("#saveError").prop("hidden", true);
 
   // 次の1枚のために、選んだものを戻す
   $("#hitokoto").val("");
@@ -213,7 +222,7 @@ function isDark(hex) {
 
 // ---------- はじめ ----------
 $(async function () {
-  $("#mode").text(storeMode() === "firebase" ? "保存先：Firebase" : "保存先：この端末の中（試作）");
+  $("#mode").text(storeMode() === "firebase" ? "保存先：Firebase" : "保存先：このブラウザの中（ほかの人には見えません）");
   drawWheel();
   $("#changeRegion").on("click", showRegionView);
   $("#deposit").on("click", deposit);
